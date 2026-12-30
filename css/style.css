@@ -245,3 +245,5 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 .bottom-layer,.top-layer,.middle-layer{background-image:linear-gradient(transparent 50px,#fff1c1 50px,#fff1c1 60px,transparent 60px),radial-gradient(circle at 30px 5px,#ffffff 30px,#5a93d6 31px);}
 .candle{background:repeating-linear-gradient(45deg,#8cc3ec 0,#8cc3ec 5px,#ffffff 5px,#ffffff 10px);}
 .age-badge{font-family:'Cinzel Decorative',cursive;font-weight:700;font-size:clamp(4.2rem,22vw,7.5rem);line-height:1;margin:3vh auto 0;text-align:center;background:linear-gradient(180deg,#ffffff 20%,#bfe3ff 70%,#fff1c1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(191,227,255,.8));}
+.wish-card p,.card-side p{font-family:'Montserrat',sans-serif;font-weight:400;font-size:1rem;line-height:1.8;}
+.hint{font-family:'Montserrat',sans-serif;font-size:.9rem;}
