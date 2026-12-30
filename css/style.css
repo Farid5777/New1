@@ -1,0 +1,173 @@
+@font-face{font-family:'Gabriela';src:url('Fonts/Gabriela.ttf') format('truetype');font-display:swap;}
+@font-face{font-family:'Junkwar';src:url('Fonts/Junkwar-Oblique.otf') format('opentype');font-display:swap;}
+
+:root{
+  --sky-top:#0d0824; --sky-mid:#2c1a58; --sky-low:#6a3f9e;
+  --pink:#ffb3d9; --pink-soft:#ffd9ec; --lavender:#c9a7ff; --gold:#ffd166;
+  --ink:#fff6fb; --muted:rgba(255,246,251,.78);
+  --glass:rgba(255,255,255,.09); --glass-b:rgba(255,255,255,.28);
+  box-sizing:border-box;
+}
+*{box-sizing:inherit;margin:0;padding:0;scroll-behavior:smooth;}
+html,body{min-height:100%;}
+body{
+  font-family:'Montserrat',sans-serif;
+  color:var(--ink);
+  min-height:100vh;width:100%;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, var(--sky-mid), var(--sky-top) 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%);
+  background-size:100% 220%;
+  animation:skyShift 28s ease-in-out infinite;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  position:relative;
+}
+@keyframes skyShift{0%,100%{background-position:0 0}50%{background-position:0 30%}}
+::selection{background:var(--pink);color:#2c1a58;}
+
+/* ---------- sky layer (fixed = always visible while scrolling) ---------- */
+#skyCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.moon{
+  position:fixed; top:4vh; right:8vw; width:min(26vw,130px); height:min(26vw,130px);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 32%, #fffdf5 0%, #ffe9c7 55%, #ffd166 100%);
+  box-shadow:0 0 60px 18px rgba(255,224,170,.45), 0 0 130px 46px rgba(255,180,220,.18);
+  animation:moonFloat 9s ease-in-out infinite;
+  z-index:1;
+}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 70% 65%, rgba(180,140,90,.25) 0 8%, transparent 9%),
+             radial-gradient(circle at 30% 45%, rgba(180,140,90,.2) 0 6%, transparent 7%);
+}
+@keyframes moonFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+.cloud{position:fixed;background:rgba(255,255,255,.10);border-radius:50%;filter:blur(6px);z-index:1;}
+.cloud1{width:220px;height:60px;top:18vh;left:-10%;animation:drift 46s linear infinite;}
+.cloud2{width:160px;height:44px;top:32vh;left:-15%;animation:drift 60s linear infinite;animation-delay:-15s;opacity:.7;}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(130vw)}}
+
+/* floating CSS petals/sparkles guaranteed-visible ambient layer */
+.petal-css{position:fixed;top:-8vh;z-index:1;pointer-events:none;border-radius:50% 0 50% 50%;
+  animation-name:petalFall;animation-timing-function:linear;animation-iteration-count:infinite;}
+@keyframes petalFall{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0;}
+  8%{opacity:.9;}
+  50%{transform:translateY(55vh) translateX(6vw) rotate(180deg);}
+  100%{transform:translateY(112vh) translateX(-4vw) rotate(360deg);opacity:0;}
+}
+
+/* ---------- layout ---------- */
+.wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;perspective:1400px;}
+section{width:100%;display:flex;flex-direction:column;align-items:center;}
+
+.hero{padding:6vh 5vw 2vh;text-align:center;}
+.banner{width:min(92vw,640px);height:auto;filter:drop-shadow(0 10px 30px rgba(255,158,203,.25));animation:floatSlow 6s ease-in-out infinite;}
+.user-frame{position:relative;width:min(52vw,240px);margin:22px auto 10px;}
+.user-frame img{width:100%;border-radius:50%;display:block;border:3px solid var(--glass-b);
+  box-shadow:0 0 0 8px rgba(255,179,217,.12), 0 0 40px rgba(201,167,255,.35);}
+.user-frame::before{content:"";position:absolute;inset:-14px;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--pink), var(--lavender), var(--gold), var(--pink));
+  filter:blur(10px);opacity:.55;z-index:-1;animation:spin 10s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.5deg)}}
+
+.typewrap{margin-top:20px;font-family:'Cinzel Decorative',cursive;font-size:clamp(1.3rem,4vw,2.1rem);
+  min-height:2.6em;color:var(--ink);text-shadow:0 0 18px rgba(255,217,236,.6);
+  display:flex;align-items:center;justify-content:center;text-align:center;}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-left:4px;animation:blink .8s steps(1) infinite;}
+@keyframes blink{50%{opacity:0}}
+
+.section-title{font-family:'Cinzel Decorative',cursive;font-size:clamp(1.2rem,3.6vw,1.7rem);
+  text-align:center;color:var(--ink);text-shadow:0 0 14px rgba(255,217,236,.5);margin:5vh 0 3vh;
+  position:relative;padding-bottom:10px;animation:titlePulse 4s ease-in-out infinite;}
+.section-title::after{content:"✦";display:block;color:var(--gold);margin-top:6px;font-size:.8em;
+  text-shadow:0 0 10px var(--gold);animation:spin 6s linear infinite;}
+@keyframes titlePulse{0%,100%{text-shadow:0 0 14px rgba(255,217,236,.5)}50%{text-shadow:0 0 30px rgba(255,217,236,.95),0 0 50px rgba(201,167,255,.6)}}
+
+/* ---------- 3D scroll reveal ---------- */
+.reveal{opacity:0;transform:translateY(60px) rotateX(-35deg) scale(.9);transform-origin:center bottom;
+  transition:opacity .9s ease, transform 1s cubic-bezier(.2,.75,.2,1);will-change:transform,opacity;}
+.reveal.in{opacity:1;transform:translateY(0) rotateX(0) scale(1);}
+.reveal-left{transform:translateX(-70px) rotateY(35deg) scale(.9);}
+.reveal-left.in{transform:translateX(0) rotateY(0) scale(1);}
+.reveal-right{transform:translateX(70px) rotateY(-35deg) scale(.9);}
+.reveal-right.in{transform:translateX(0) rotateY(0) scale(1);}
+.reveal-flip{transform:rotateX(90deg) translateY(30px);transform-origin:top center;}
+.reveal-flip.in{transform:rotateX(0) translateY(0);}
+
+/* ---------- pointer 3D tilt (glossy anime cel feel) ---------- */
+/* transform is set inline by JS (only after reveal), so it never fights the .reveal entrance transform */
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+
+/* ---------- wish card ---------- */
+.wish-card{width:88%;max-width:640px;margin:2vh auto;padding:32px 30px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  backdrop-filter:blur(10px) saturate(130%);-webkit-backdrop-filter:blur(10px) saturate(130%);
+  border:1px solid var(--glass-b);box-shadow:0 18px 50px rgba(20,8,40,.4), inset 0 1px 0 rgba(255,255,255,.15);
+  position:relative;text-align:left;}
+.wish-card .badge{position:absolute;top:-20px;right:26px;width:52px;height:52px;border-radius:14px;
+  display:grid;place-items:center;font-size:22px;background:linear-gradient(160deg,var(--pink),var(--lavender));
+  box-shadow:0 8px 22px rgba(255,158,203,.4);transform:rotate(-10deg);animation:badgeWiggle 3s ease-in-out infinite;}
+@keyframes badgeWiggle{0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+.wish-card h1{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:14px;
+  background:linear-gradient(90deg,var(--pink-soft),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% auto;animation:shine 4s linear infinite;}
+@keyframes shine{to{background-position:200% center}}
+.wish-card p{font-family:'Gabriela',serif;font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.85;color:var(--muted);}
+.wish-card .glow{color:var(--gold);font-weight:600;text-shadow:0 0 10px rgba(255,209,102,.7);}
+.sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:26px;}
+.sparkles span{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;
+  animation:twinkle 2.6s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.4)}}
+
+/* ---------- animated cake (from Cake-Animation, recoloured for the night sky) ---------- */
+.cake-wrap{position:relative;margin:1vh auto 3vh;width:100%;display:flex;justify-content:center;}
+.cake-stage{
+  --cake-scale:1;
+  position:relative;width:min(86vw,400px);height:min(86vw,400px);
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--glass-b);
+  box-shadow:0 20px 50px rgba(8,4,28,.55), inset 0 0 40px rgba(201,167,255,.12);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  overflow:hidden;
+}
+.cake{position:absolute;left:50%;bottom:60px;width:400px;margin-left:-200px;
+  transform:scale(var(--cake-scale));transform-origin:center bottom;
+  filter:drop-shadow(0 10px 24px rgba(255,179,217,.25));}
+
+.bottom-layer,.top-layer,.middle-layer{
+  height:80px;width:240px;position:relative;margin:auto;
+  background-repeat:repeat;background-size:100% 100%,60px 100px;background-position:28px 0;
+  background-image:
+    linear-gradient(transparent 50px,#ffd166 50px,#ffd166 60px,transparent 60px),
+    radial-gradient(circle at 30px 5px,#ff8fc4 30px,#6a3f9e 31px);
+  border-radius:0 0 10px 10px;
+}
+.middle-layer{transform:scale(.85);top:72px;animation:rise-1 2s forwards;}
+@keyframes rise-1{100%{top:7px}}
+.top-layer{transform:scale(.7);top:144px;animation:rise-2 2s 2s forwards;}
+@keyframes rise-2{100%{top:26px}}
+
+.candle{
+  background:repeating-linear-gradient(45deg,#ffb3d9 0,#ffb3d9 5px,#fff6fb 5px,#fff6fb 10px);
+  height:45px;width:15px;position:absolute;margin:auto;left:0;right:0;bottom:0;
+  border-radius:3px 3px 0 0;
+  animation:rise-3 1s 4s forwards;
+}
+@keyframes rise-3{100%{bottom:202px}}
+.candle::after{
+  content:"";position:absolute;height:16px;width:16px;
+  background:radial-gradient(circle at 40% 60%,#fff6c8,#ffd166 60%,#ff9d4d 100%);
+  border-radius:0 50% 50% 50%;
+  transform:scale(0) rotate(45deg);bottom:50px;left:-0.5px;
+  box-shadow:0 0 14px 5px rgba(255,209,102,.7);
+  animation:flame 1.5s 5s forwards;
+}
+@keyframes flame{100%{transform:scale(1) rotate(45deg)}}
+
+/* hold the animation until the cake is scrolled into view (JS adds .play) */
+.cake-wrap:not(.play) .middle-layer,
+.cake-wrap:not(.play) .top-layer,
+.cake-wrap:not(.play) .candle,
+.cake-wrap:not(.play) .candle::after{animation-play-state:paused;}
