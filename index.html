@@ -117,7 +117,7 @@
           <button class="open-button" id="toggleButton">Open Card</button>
         </div>
         <div class="card-side back">
-          <h2>Happy Birthday ✨</h2>        
+          <h2>Happy Birthday ✨</h2>
 <p>
 thank you for being a part of these years. i hope 18 treats you gently and brings you lots of quiet happiness.<br><br>
   take care of yourself, always. 🌙
@@ -135,31 +135,17 @@ thank you for being a part of these years. i hope 18 treats you gently and bring
 
 <script src="js/sky.js"></script>
 <script src="js/main.js"></script>
-  <audio id="bgSong" src="song.mp3" loop></audio>
-<button id="musicBtn" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:12px 18px;border:none;border-radius:30px;background:#ffd9ec;color:#16315f;font-weight:600;cursor:pointer;">🎵 Play music</button>
+
+<audio id="bgSong" src="song.mp3" loop preload="auto"></audio>
+
+<div id="openScreen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#16315f;color:#ffd9ec;font-family:'Dancing Script',cursive;font-size:2rem;text-align:center;cursor:pointer;">
+  Tap to open your surprise 🎁
+</div>
+
 <script>
-  const song = document.getElementById('bgSong');
-  const musicBtn = document.getElementById('musicBtn');
-
-  function updateBtn() {
-    musicBtn.textContent = song.paused ? '🎵 Play music' : '⏸ Pause music';
-  }
-  song.addEventListener('play', updateBtn);
-  song.addEventListener('pause', updateBtn);
-
-  function firstTap(e) {
-    document.removeEventListener('click', firstTap);
-    document.removeEventListener('keydown', firstTap);
-    if (e.target !== musicBtn) song.play().catch(function () {});
-  }
-  document.addEventListener('click', firstTap);
-  document.addEventListener('keydown', firstTap);
-
-  song.play().catch(function () {});
-
-  musicBtn.addEventListener('click', function () {
-    if (song.paused) song.play();
-    else song.pause();
+  document.getElementById('openScreen').addEventListener('click', function () {
+    document.getElementById('bgSong').play();
+    this.remove();
   });
 </script>
 </body>
