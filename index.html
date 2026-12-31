@@ -140,14 +140,26 @@ thank you for being a part of these years. i hope 18 treats you gently and bring
 <script>
   const song = document.getElementById('bgSong');
   const musicBtn = document.getElementById('musicBtn');
+
+  function updateBtn() {
+    musicBtn.textContent = song.paused ? '🎵 Play music' : '⏸ Pause music';
+  }
+  song.addEventListener('play', updateBtn);
+  song.addEventListener('pause', updateBtn);
+
+  function firstTap(e) {
+    document.removeEventListener('click', firstTap);
+    document.removeEventListener('keydown', firstTap);
+    if (e.target !== musicBtn) song.play().catch(function () {});
+  }
+  document.addEventListener('click', firstTap);
+  document.addEventListener('keydown', firstTap);
+
+  song.play().catch(function () {});
+
   musicBtn.addEventListener('click', function () {
-    if (song.paused) {
-      song.play();
-      musicBtn.textContent = '⏸ Pause music';
-    } else {
-      song.pause();
-      musicBtn.textContent = '🎵 Play music';
-    }
+    if (song.paused) song.play();
+    else song.pause();
   });
 </script>
 </body>
